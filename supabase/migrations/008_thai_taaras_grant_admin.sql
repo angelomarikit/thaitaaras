@@ -9,7 +9,7 @@
 
 do $$
 declare
-  v_email   text := 'YOUR_ADMIN_EMAIL@example.com';  -- <-- change this
+  v_email   text := 'admin@thaitaaras.com';  -- <-- change if needed
   v_user_id uuid;
   v_site_id uuid;
 begin

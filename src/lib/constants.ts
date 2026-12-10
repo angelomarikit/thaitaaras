@@ -5,6 +5,12 @@ import type { SiteSettings } from '@/types'
 export const SITE_SLUG =
   (import.meta.env.VITE_SITE_SLUG as string | undefined) ?? 'thai-taaras-wellness-spa'
 
+/** Older Supabase seeds — used for site id + admin login compatibility. */
+export const LEGACY_SITE_SLUGS = [
+  'road-ways-thai-wellness-spa',
+  'kocoon-wellness-spa',
+] as const
+
 export const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined) ??
   'https://thai-taaras-wellness-spa.vercel.app'

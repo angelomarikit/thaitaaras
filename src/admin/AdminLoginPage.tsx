@@ -99,9 +99,13 @@ export function AdminLoginPage() {
                 <li>
                   Run{' '}
                   <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    supabase/migrations/008_thai_taaras_grant_admin.sql
+                    008_thai_taaras_grant_admin.sql
                   </code>{' '}
-                  with your email.
+                  (or{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    009_align_slug_and_admin
+                  </code>{' '}
+                  if you used an older Road Ways slug).
                 </li>
                 <li>Sign in here with that email and password.</li>
               </ol>

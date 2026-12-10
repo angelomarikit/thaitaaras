@@ -3,7 +3,7 @@
  */
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { SITE_SLUG } from '@/lib/constants'
+import { LEGACY_SITE_SLUGS, SITE_SLUG } from '@/lib/constants'
 
 let client: SupabaseClient | null = null
 
@@ -66,13 +66,23 @@ export async function resolveCmsSiteId(): Promise<string | null> {
   try {
     return await withTimeout(
       (async () => {
-        const { data, error } = await sb
-          .from('cms_sites')
-          .select('id')
-          .eq('slug', SITE_SLUG)
-          .maybeSingle()
-        if (error || !data?.id) return null
-        return data.id as string
+        for (const slug of [SITE_SLUG, ...LEGACY_SITE_SLUGS]) {
+          const { data, error } = await sb
+            .from('cms_sites')
+            .select('id')
+            .eq('slug', slug)
+            .maybeSingle()
+          if (error) continue
+          if (data?.id) {
+            if (slug !== SITE_SLUG) {
+              console.warn(
+                `[supabase] cms_sites resolved via legacy slug "${slug}"; run 009 migration or set VITE_SITE_SLUG.`,
+              )
+            }
+            return data.id as string
+          }
+        }
+        return null
       })(),
       3000,
     )
