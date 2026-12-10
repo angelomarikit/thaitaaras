@@ -644,7 +644,7 @@ export const staffService = {
     if (canUseSupabaseCms()) {
       try {
         const remote = await supabaseCms.listStaff(includeInactive)
-        if (remote && remote.length > 0) {
+        if (remote) {
           const normalized = remote.map((s) => ({
             ...s,
             branch: s.branch || 'Bacoor',

@@ -83,9 +83,21 @@ export function StaffList() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl border border-border bg-surface px-4 py-8 text-center text-sm text-muted">
-          No staff for {branchTabLabel(branchTab)} yet. Add someone and set their branch.
-        </p>
+        <div className="rounded-xl border border-border bg-surface px-4 py-8 text-center text-sm text-muted">
+          <p>
+            No staff for {branchTabLabel(branchTab)} yet. Add someone and choose this branch in
+            the form.
+          </p>
+          {items.length > 0 && (
+            <p className="mt-3 text-xs text-violet">
+              {items.length} staff on file under other branch names (
+              {[...new Set(items.map((i) => i.branch))].join(', ')}). Pick the right branch in
+              each profile and save, or run{' '}
+              <code className="rounded bg-bg-elevated px-1">012_fix_staff_branch_names.sql</code>{' '}
+              in Supabase to reset unknown labels to Bacoor.
+            </p>
+          )}
+        </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (

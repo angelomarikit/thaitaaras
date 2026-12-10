@@ -1,12 +1,12 @@
--- Add branch column for team tabs (Baguio / Manila)
+-- Staff branch label (matches settings.branches[].name, e.g. Bacoor, Alabang)
 -- Safe to re-run.
 
 alter table public.cms_staff
-  add column if not exists branch text not null default 'Baguio';
+  add column if not exists branch text not null default 'Bacoor';
 
 update public.cms_staff
-set branch = 'Baguio'
-where branch is null or branch = '' or branch not in ('Baguio', 'Manila');
+set branch = 'Bacoor'
+where branch is null or trim(branch) = '';
 
 create index if not exists idx_cms_staff_site_branch
   on public.cms_staff (site_id, branch, sort_order);

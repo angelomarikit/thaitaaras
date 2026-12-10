@@ -67,16 +67,18 @@ What this does (safe for other projects):
 
 **Production image flow:** Upload in `/admin` → file goes to Storage → permanent `https://…/thai-taaras-media/thai-taaras-wellness-spa/...` URL is saved → site loads that URL after refresh. Placeholder/Unsplash images are only temporary until you upload.
 
-### 1.2c Staff branch column (Baguio / Manila tabs)
+### 1.2c Staff branch column (six Thai Taaras branches)
 
 1. SQL Editor → **New query**
 2. Paste and run:
 
    ```
-   supabase/migrations/004_cms_staff_branch.sql
+   supabase/migrations/004_thai_taaras_cms_staff_branch.sql
    ```
 
-This adds a `branch` field on `cms_staff` so the Team section and admin can filter by **Baguio Branch** / **Manila Branch**.
+This adds a `branch` field on `cms_staff` so the Team section and admin can filter by **Bacoor**, **Alabang**, **Los Baños**, **Masapang**, **Pagsanjan**, and **Bay** (same names as `settings.branches` from `006`).
+
+If staff were saved before branches were aligned, also run `012_fix_staff_branch_names.sql` once.
 
 ### 1.2d Staff customer feedback image
 
@@ -310,7 +312,7 @@ Admin CMS: `/admin` (login at `/admin/login`)
 - [ ] SQL ran successfully (`cms_sites` has `thai-taaras-wellness-spa`) — run **001**, **006**, **007**, and optional **002**–**005** for storage/RLS
 - [ ] Storage bucket `thai-taaras-media` exists (002 SQL)
 - [ ] Write policies applied (003 SQL) — required for admin Save to reach the cloud
-- [ ] Staff branch column applied (004 SQL) — Baguio / Manila team tabs
+- [ ] Staff branch column applied (004 SQL) — six Thai Taaras branch tabs
 - [ ] Staff feedback image column applied (005 SQL) — guest slip overlay on Team cards
 - [ ] Admin Auth user created and linked in `cms_site_admins`
 - [ ] GitHub repo has latest code (no `.env` secrets)

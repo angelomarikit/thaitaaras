@@ -37,8 +37,8 @@ async function timed<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 function mapStaff(row: Record<string, unknown>, siteId: string): StaffMember {
-  const branchRaw = String(row.branch ?? 'Baguio')
-  const branch: StaffMember['branch'] = branchRaw === 'Manila' ? 'Manila' : 'Baguio'
+  const branchRaw = String(row.branch ?? '').trim()
+  const branch = branchRaw || 'Bacoor'
   return {
     id: String(row.id),
     siteId,
@@ -138,7 +138,7 @@ export const supabaseCms = {
       image_url: input.imageUrl,
       social_url: input.socialUrl,
       feedback_image_url: input.feedbackImageUrl ?? '',
-      branch: input.branch === 'Manila' ? 'Manila' : 'Baguio',
+      branch: (input.branch || 'Bacoor').trim(),
       featured: input.featured,
       is_active: input.active,
       sort_order: input.sortOrder,

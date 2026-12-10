@@ -1,6 +1,6 @@
 # Thai Taaras Wellness Spa
 
-Thai wellness spa website + admin CMS for **Thai Taaras Wellness Spa** (five branches across Cavite, Laguna, and Muntinlupa).
+Thai wellness spa website + admin CMS for **Thai Taaras Wellness Spa** (six branches across Cavite, Laguna, and Muntinlupa).
 
 ## Stack
 
@@ -30,11 +30,12 @@ Tables use the `cms_*` prefix so they can share a Supabase project with other si
 
 ```
 supabase/migrations/001_thai_taaras_cms_schema.sql   -- shared CMS schema
-supabase/migrations/006_thai_taaras_wellness_spa_seed.sql
+supabase/migrations/006_thai_taaras_wellness_spa_seed.sql   -- branches + content (authoritative)
 supabase/migrations/007_thai_taaras_media_bucket.sql   -- optional uploads bucket
 ```
 
-Also run `002` / `003` from this repo if you need the full storage + RLS policies from the Thai Taaras migrations.
+Also run `002` / `003` for storage + RLS, `004` for staff branch column, and `011` if admin login gets 403.  
+Staff `branch` values must match branch **names** in settings: Bacoor, Alabang, Los Baños, Masapang, Pagsanjan, Bay — not leftover labels from the old Kocoon template.
 
 ## Environment
 

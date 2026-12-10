@@ -177,7 +177,7 @@ create table if not exists public.cms_staff (
   image_url text not null default '',
   social_url text not null default '',
   feedback_image_url text not null default '',
-  branch text not null default 'Baguio',
+  branch text not null default 'Bacoor',
   featured boolean not null default false,
   is_active boolean not null default true,
   sort_order integer not null default 0,
@@ -400,7 +400,9 @@ $$;
 grant execute on function public.cms_user_is_site_admin(text) to authenticated;
 
 -- ---------------------------------------------------------------------------
--- Seed ONLY thai-taaras-wellness-spa
+-- Seed ONLY thai-taaras-wellness-spa (minimal demo rows)
+-- For full brand content (6 branches, copy, SEO) run:
+--   006_thai_taaras_wellness_spa_seed.sql
 -- ---------------------------------------------------------------------------
 
 do $$
@@ -714,22 +716,22 @@ begin
       'Specializing in therapeutic massage and relaxation treatments with a calm, attentive approach.',
       'Licensed Massage Therapist', 9,
       'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80',
-      'Baguio', true, true, 1),
+      'Bacoor', true, true, 1),
     (v_site_id, 'Ana Reyes', 'Wellness Therapist', 'Aromatherapy & hot stone',
       'Creates restorative sessions that blend aromatherapy with careful, grounding technique.',
       'Certified Spa Therapist', 6,
       'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80',
-      'Baguio', true, true, 2),
+      'Bacoor', true, true, 2),
     (v_site_id, 'Liza Mendoza', 'Senior Therapist', 'Deep tissue & sports recovery',
       'Focused on relieving deep tension while keeping every guest comfortable and informed.',
       'Therapeutic Massage Specialist', 8,
       'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80',
-      'Manila', true, true, 3),
+      'Alabang', true, true, 3),
     (v_site_id, 'Carla Domingo', 'Wellness Therapist', 'Reflexology & foot therapy',
       'Known for gentle precision and a welcoming presence that helps guests settle quickly.',
       'Reflexology Practitioner', 5,
       'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
-      'Manila', false, true, 4);
+      'Alabang', false, true, 4);
 
   raise notice 'OK: cms schema ready for slug=% site_id=%', v_slug, v_site_id;
 end $$;
