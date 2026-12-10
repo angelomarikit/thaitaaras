@@ -95,19 +95,37 @@ export function AdminLoginPage() {
             <>
               <p className="font-semibold text-heading">First time setup (Supabase)</p>
               <ol className="mt-2 list-decimal space-y-1.5 pl-4">
-                <li>Create your user in Supabase → Authentication → Users (auto-confirm ON).</li>
                 <li>
                   Run{' '}
                   <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    008_thai_taaras_grant_admin.sql
+                    001_thai_taaras_cms_schema.sql
                   </code>{' '}
-                  (or{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    009_align_slug_and_admin
-                  </code>{' '}
-                  if you used an older Road Ways slug).
+                  (full file, once).
                 </li>
-                <li>Sign in here with that email and password.</li>
+                <li>
+                  Run{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    006_thai_taaras_wellness_spa_seed.sql
+                  </code>{' '}
+                  or quick{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    010_quick_site_row_and_admin.sql
+                  </code>
+                  .
+                </li>
+                <li>Create your user in Authentication → Users (auto-confirm ON).</li>
+                <li>
+                  If needed, run{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    008
+                  </code>{' '}
+                  or{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    010
+                  </code>{' '}
+                  to link admin@thaitaaras.com.
+                </li>
+                <li>Sign in here. Use the same Supabase project as in your <code>.env</code>.</li>
               </ol>
             </>
           ) : (
