@@ -137,7 +137,7 @@ export function HomePage() {
       <div className="flex min-h-screen items-center justify-center bg-bg">
         <div className="text-center">
           <img
-            src="/logo.png"
+            src="/thai-taaras-logo.png"
             alt=""
             className="mx-auto mb-4 h-20 w-auto max-w-[200px] animate-pulse bg-transparent object-contain"
           />
