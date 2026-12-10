@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button } from '@/components/common/Button'
-import { isSupabaseAdminAuthEnabled } from '@/lib/adminAuth'
 import { useAuth } from '@/hooks/useAuth'
 
 export function AdminLoginPage() {
@@ -12,7 +11,6 @@ export function AdminLoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const supabaseAuth = isSupabaseAdminAuthEnabled()
 
   const from =
     (location.state as { from?: string } | null)?.from &&
@@ -89,61 +87,6 @@ export function AdminLoginPage() {
             </Link>
           </p>
         </form>
-
-        <div className="mt-6 rounded-xl border border-border bg-white/80 p-4 text-xs leading-relaxed text-muted">
-          {supabaseAuth ? (
-            <>
-              <p className="font-semibold text-heading">First time setup (Supabase)</p>
-              <ol className="mt-2 list-decimal space-y-1.5 pl-4">
-                <li>
-                  Run{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    001_thai_taaras_cms_schema.sql
-                  </code>{' '}
-                  (full file, once).
-                </li>
-                <li>
-                  Run{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    006_thai_taaras_wellness_spa_seed.sql
-                  </code>{' '}
-                  or quick{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    010_quick_site_row_and_admin.sql
-                  </code>
-                  .
-                </li>
-                <li>Create your user in Authentication → Users (auto-confirm ON).</li>
-                <li>
-                  If needed, run{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    008
-                  </code>{' '}
-                  or{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    010
-                  </code>{' '}
-                  to link admin@thaitaaras.com.
-                </li>
-                <li>Sign in here. Use the same Supabase project as in your <code>.env</code>.</li>
-                <li>
-                  If the browser console shows <strong>403 permission denied</strong>, run{' '}
-                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
-                    011_cms_api_grants_and_admin_rpc.sql
-                  </code>
-                  .
-                </li>
-              </ol>
-            </>
-          ) : (
-            <p>
-              Supabase is not configured in <code className="text-[11px]">.env</code>. For local
-              testing only, any email and password will open the admin. Add{' '}
-              <code className="text-[11px]">VITE_SUPABASE_URL</code> and{' '}
-              <code className="text-[11px]">VITE_SUPABASE_ANON_KEY</code> for real sign-in.
-            </p>
-          )}
-        </div>
       </div>
     </div>
   )
