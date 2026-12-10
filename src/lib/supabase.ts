@@ -67,12 +67,31 @@ export async function resolveCmsSiteId(): Promise<string | null> {
     return await withTimeout(
       (async () => {
         for (const slug of [SITE_SLUG, ...LEGACY_SITE_SLUGS]) {
+          const { data: rpcId, error: rpcError } = await sb.rpc('cms_site_id_by_slug', {
+            p_slug: slug,
+          })
+          if (!rpcError && rpcId) {
+            if (slug !== SITE_SLUG) {
+              console.warn(
+                `[supabase] cms_sites resolved via legacy slug "${slug}"; run 009 migration or set VITE_SITE_SLUG.`,
+              )
+            }
+            return rpcId as string
+          }
+
           const { data, error } = await sb
             .from('cms_sites')
             .select('id')
             .eq('slug', slug)
             .maybeSingle()
-          if (error) continue
+          if (error) {
+            if (error.message.toLowerCase().includes('permission denied')) {
+              console.warn(
+                '[supabase] cms_sites SELECT denied — run 011_cms_api_grants_and_admin_rpc.sql',
+              )
+            }
+            continue
+          }
           if (data?.id) {
             if (slug !== SITE_SLUG) {
               console.warn(

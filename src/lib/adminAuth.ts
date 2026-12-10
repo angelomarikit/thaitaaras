@@ -2,21 +2,22 @@ import { LEGACY_SITE_SLUGS, SITE_SLUG } from '@/lib/constants'
 import { getSupabaseClient, isSupabaseConfigured, resolveCmsSiteId } from '@/lib/supabase'
 import type { AdminUser } from '@/types'
 
+const ADMIN_SLUGS = [SITE_SLUG, ...LEGACY_SITE_SLUGS]
+
 export function isSupabaseAdminAuthEnabled(): boolean {
   return isSupabaseConfigured()
 }
 
-type AdminLinkRow = {
-  role: string
-  site_id: string
-  cms_sites: { slug: string } | { slug: string }[] | null
-}
+async function isSiteAdminViaRpc(slug: string): Promise<boolean> {
+  const sb = getSupabaseClient()
+  if (!sb) return false
 
-function slugFromRow(row: AdminLinkRow): string | null {
-  const rel = row.cms_sites
-  if (!rel) return null
-  if (Array.isArray(rel)) return rel[0]?.slug ?? null
-  return rel.slug
+  const { data, error } = await sb.rpc('cms_user_is_site_admin', { p_slug: slug })
+  if (error) {
+    console.warn('[admin] cms_user_is_site_admin RPC failed', error.message)
+    return false
+  }
+  return data === true
 }
 
 /** True when this Auth user is listed in cms_site_admins for this project (any aligned slug). */
@@ -27,6 +28,17 @@ export async function loadAdminUserForSession(
   const sb = getSupabaseClient()
   if (!sb) return null
 
+  for (const slug of ADMIN_SLUGS) {
+    if (await isSiteAdminViaRpc(slug)) {
+      if (slug !== SITE_SLUG) {
+        console.warn(
+          `[admin] Admin linked via slug "${slug}"; expected "${SITE_SLUG}". Run 009 or align VITE_SITE_SLUG.`,
+        )
+      }
+      return { id: userId, email, name: 'Thai Taaras Admin' }
+    }
+  }
+
   const { data: links, error: linksError } = await sb
     .from('cms_site_admins')
     .select('role, site_id, cms_sites ( slug )')
@@ -34,14 +46,21 @@ export async function loadAdminUserForSession(
 
   if (linksError) {
     console.warn('[admin] cms_site_admins read failed', linksError.message)
+    if (linksError.message.toLowerCase().includes('permission denied')) {
+      console.warn('[admin] Run supabase/migrations/011_cms_api_grants_and_admin_rpc.sql in SQL Editor.')
+    }
     return null
   }
 
-  const rows = (links ?? []) as AdminLinkRow[]
-  if (!rows.length) return null
+  type AdminLinkRow = {
+    role: string
+    site_id: string
+    cms_sites: { slug: string } | { slug: string }[] | null
+  }
 
+  const rows = (links ?? []) as AdminLinkRow[]
+  const acceptedSlugs = new Set(ADMIN_SLUGS)
   const preferredSiteId = await resolveCmsSiteId()
-  const acceptedSlugs = new Set([SITE_SLUG, ...LEGACY_SITE_SLUGS])
 
   if (preferredSiteId) {
     const onPreferred = rows.find((r) => r.site_id === preferredSiteId)
@@ -50,26 +69,14 @@ export async function loadAdminUserForSession(
     }
   }
 
-  const onAcceptedSlug = rows.find((r) => {
-    const slug = slugFromRow(r)
-    return slug != null && acceptedSlugs.has(slug)
-  })
-  if (onAcceptedSlug) {
-    const slug = slugFromRow(onAcceptedSlug)
-    if (slug && slug !== SITE_SLUG) {
-      console.warn(
-        `[admin] Admin is linked to slug "${slug}" but VITE_SITE_SLUG is "${SITE_SLUG}". ` +
-          'Run supabase/migrations/009_thai_taaras_align_slug_and_admin.sql or match env to DB.',
-      )
+  for (const row of rows) {
+    const rel = row.cms_sites
+    const slug = Array.isArray(rel) ? rel[0]?.slug : rel?.slug
+    if (slug && acceptedSlugs.has(slug as (typeof ADMIN_SLUGS)[number])) {
+      return { id: userId, email, name: 'Thai Taaras Admin' }
     }
-    return { id: userId, email, name: 'Thai Taaras Admin' }
   }
 
-  const onlySlug = slugFromRow(rows[0])
-  console.warn(
-    `[admin] User has cms_site_admins row(s) but not for slug "${SITE_SLUG}"` +
-      (onlySlug ? ` (found: ${onlySlug})` : ''),
-  )
   return null
 }
 
@@ -101,21 +108,19 @@ export async function signInAdmin(email: string, password: string): Promise<Admi
     throw new Error('Sign-in failed. Try again.')
   }
 
-  const siteId = await resolveCmsSiteId()
   const admin = await loadAdminUserForSession(authUser.id, authUser.email)
-  if (!admin) {
-    await sb.auth.signOut()
-    if (!siteId) {
-      throw new AdminAccessError(
-        `CMS site "${SITE_SLUG}" was not found in Supabase. Run 006_thai_taaras_wellness_spa_seed.sql in the SQL Editor, then run 008_thai_taaras_grant_admin.sql with email ${email.trim()}.`,
-      )
-    }
+  if (admin) return admin
+
+  await sb.auth.signOut()
+  const siteId = await resolveCmsSiteId()
+  if (!siteId) {
     throw new AdminAccessError(
-      `Signed in as ${authUser.email}, but there is no cms_site_admins row for this user on "${SITE_SLUG}". In SQL Editor, run 008_thai_taaras_grant_admin.sql with v_email := '${email.trim()}'. (If you promoted an older slug like road-ways-thai-wellness-spa, run 009_thai_taaras_align_slug_and_admin.sql instead.)`,
+      `CMS site "${SITE_SLUG}" was not found (or API cannot read cms_sites). Run 006 or 010, then 011_cms_api_grants_and_admin_rpc.sql if you see 403 errors. Confirm .env URL matches this Supabase project.`,
     )
   }
-
-  return admin
+  throw new AdminAccessError(
+    `Signed in as ${authUser.email}, but this user is not in cms_site_admins for "${SITE_SLUG}". Run 008 or 010 with your email, then 011 if you saw 403 errors in the browser console.`,
+  )
 }
 
 export async function signOutAdmin(): Promise<void> {

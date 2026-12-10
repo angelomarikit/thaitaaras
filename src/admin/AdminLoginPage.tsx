@@ -126,6 +126,13 @@ export function AdminLoginPage() {
                   to link admin@thaitaaras.com.
                 </li>
                 <li>Sign in here. Use the same Supabase project as in your <code>.env</code>.</li>
+                <li>
+                  If the browser console shows <strong>403 permission denied</strong>, run{' '}
+                  <code className="rounded bg-bg-elevated px-1 py-0.5 text-[11px]">
+                    011_cms_api_grants_and_admin_rpc.sql
+                  </code>
+                  .
+                </li>
               </ol>
             </>
           ) : (
