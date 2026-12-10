@@ -84,7 +84,7 @@ begin
       ),
       'ogTitle', 'Thai Taaras Wellness Spa — Come In Stressed!',
       'ogDescription', 'Experience the hands of skillful therapists at six Southern Luzon locations.',
-      'ogImage', '/og-image.jpg',
+      'ogImage', '/og-image.png',
       'facebookUrl', '',
       'instagramUrl', '',
       'canonicalUrl', 'https://thai-taaras-wellness-spa.vercel.app'

@@ -10,7 +10,7 @@ interface SEOHeadProps {
 /** Social crawlers need an absolute https URL for og:image. */
 function toAbsoluteUrl(pathOrUrl: string): string {
   const raw = pathOrUrl.trim()
-  if (!raw) return `${SITE_URL.replace(/\/$/, '')}/og-image.jpg`
+  if (!raw) return `${SITE_URL.replace(/\/$/, '')}/og-image.png`
   if (/^https?:\/\//i.test(raw)) return raw
   const base = SITE_URL.replace(/\/$/, '')
   return `${base}${raw.startsWith('/') ? raw : `/${raw}`}`
@@ -20,7 +20,7 @@ export function SEOHead({ seo, settings }: SEOHeadProps) {
   const canonical = seo.canonicalUrl || SITE_URL
   const title = seo.title
   const description = seo.metaDescription
-  const ogImage = toAbsoluteUrl(seo.ogImage || '/og-image.jpg' || settings.logoUrl)
+  const ogImage = toAbsoluteUrl(seo.ogImage || '/og-image.png' || settings.logoUrl)
 
   const structuredData = {
     '@context': 'https://schema.org',

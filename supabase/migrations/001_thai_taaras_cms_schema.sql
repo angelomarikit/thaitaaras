@@ -429,7 +429,7 @@ begin
       ),
       'ogTitle', 'Thai Taaras Wellness Spa — Restore. Renew. Reconnect.',
       'ogDescription', 'A premium wellness destination in Loakan Proper, Baguio City. Book your massage and relaxation experience today.',
-      'ogImage', '/og-image.jpg',
+      'ogImage', '/og-image.png',
       'facebookUrl', '',
       'instagramUrl', '',
       'canonicalUrl', 'https://thai-taaras-wellness-spa.vercel.app'

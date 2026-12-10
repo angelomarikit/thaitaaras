@@ -72,7 +72,7 @@ export const mockSEO: SEOSettings = {
   ogTitle: 'Thai Taaras Body Massage Spa — Come In Stressed!',
   ogDescription:
     'Experience the hands of skillful therapists. Six locations in Southern Luzon.',
-  ogImage: '/og-image.jpg',
+  ogImage: '/og-image.png',
   facebookUrl: '',
   instagramUrl: '',
   canonicalUrl: 'https://thai-taaras-wellness-spa.vercel.app',

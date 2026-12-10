@@ -328,9 +328,10 @@ export const siteService = {
       seo.ogImage.includes('logo.jpg') ||
       seo.ogImage.includes('logo-mark') ||
       seo.ogImage === '/logo.png' ||
-      seo.ogImage.endsWith('/logo.png')
+      seo.ogImage.endsWith('/logo.png') ||
+      seo.ogImage.endsWith('/og-image.jpg')
     ) {
-      seo.ogImage = '/og-image.jpg'
+      seo.ogImage = '/og-image.png'
       saveStore('seo', seo)
     }
     return seo
