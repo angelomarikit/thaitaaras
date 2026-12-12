@@ -427,36 +427,36 @@ begin
     v_site_id,
     jsonb_build_object(
       'businessName', 'Thai Taaras Wellness Spa',
-      'phone', '09151232418',
-      'phoneGlobe', '09151232418',
-      'phoneSmart', '09622188796',
-      'secondaryPhone', '09104893903',
-      'secondaryPhoneLabel', 'Smart / TNT',
+      'phone', '09773352499',
+      'phoneGlobe', '09773352499',
+      'phoneSmart', '09517367018',
+      'secondaryPhone', '',
+      'secondaryPhoneLabel', '',
       'email', 'thaitaaras@gmail.com',
       'secondaryEmail', '',
-      'address', '116 Purok Bubon, Loakan Proper, Baguio City',
-      'addressLabel', 'Baguio City',
-      'secondaryAddress', '1947 J. Gabriel Street, Baclaran, Parañaque City',
-      'secondaryAddressLabel', 'Parañaque City',
-      'googleMapsUrl', 'https://maps.google.com/?q=116+Purok+Bubon+Loakan+Proper+Baguio+City',
+      'address', 'Bacoor, Cavite',
+      'addressLabel', 'Cavite — Head Office',
+      'secondaryAddress', 'Alabang, Muntinlupa',
+      'secondaryAddressLabel', 'Muntinlupa',
+      'googleMapsUrl', 'https://maps.google.com/?q=Bacoor+Cavite',
       'facebookUrl', '',
       'facebookUrlBaclaran', '',
       'instagramUrl', '',
-      'messengerUrl', 'https://www.facebook.com/messages/t/1141805542359287',
-      'messengerUrlBaclaran', 'https://www.facebook.com/messages/t/1342439362286839',
+      'messengerUrl', '',
+      'messengerUrlBaclaran', '',
       'logoUrl', '/thai-taaras-logo.png',
       'faviconUrl', '/thai-taaras-logo.png',
       'primaryGold', '#D4AF37',
       'backgroundColor', '#090909',
       'slugLocked', true,
       'businessHours', jsonb_build_array(
-        jsonb_build_object('day', 'Monday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Tuesday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Wednesday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Thursday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Friday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Saturday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false),
-        jsonb_build_object('day', 'Sunday', 'open', '3:00 PM', 'close', '3:00 AM', 'closed', false)
+        jsonb_build_object('day', 'Monday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Tuesday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Wednesday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Thursday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Friday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Saturday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true),
+        jsonb_build_object('day', 'Sunday', 'open', '00:00', 'close', '23:59', 'closed', false, 'open24Hours', true)
       )
     )
   )
@@ -466,15 +466,14 @@ begin
   values (
     v_site_id,
     jsonb_build_object(
-      'title', 'Thai Taaras Wellness Spa | Wellness Spa in Baguio City',
-      'metaDescription', 'Experience personalized wellness and relaxation at Thai Taaras Wellness Spa in Loakan Proper, Baguio City. Massage, rejuvenation, and self-care in a calm mountain retreat.',
+      'title', 'Thai Taaras Wellness Spa | Thai Massage & Wellness',
+      'metaDescription', 'Thai Taaras Wellness Spa — come in stressed, leave renewed. Six branches across Cavite, Muntinlupa, Laguna, and Manila.',
       'keywords', jsonb_build_array(
-        'Thai Taaras Wellness Spa', 'Wellness Spa Baguio', 'Spa Baguio City', 'Massage Baguio',
-        'Massage Spa Baguio', 'Wellness Center Baguio', 'Spa Loakan Baguio',
-        'Relaxation Massage Baguio', 'Wellness Treatment Baguio'
+        'Thai Taaras Wellness Spa', 'Thai massage Cavite', 'Thai massage Laguna', 'Thai massage Muntinlupa',
+        'Spa Manila', 'Spa Bacoor', 'Spa Alabang', 'Wellness spa Los Baños', 'Thai wellness Philippines'
       ),
-      'ogTitle', 'Thai Taaras Wellness Spa — Restore. Renew. Reconnect.',
-      'ogDescription', 'A premium wellness destination in Loakan Proper, Baguio City. Book your massage and relaxation experience today.',
+      'ogTitle', 'Thai Taaras Wellness Spa — Come In Stressed!',
+      'ogDescription', 'Skillful Thai massage and spa care at six locations across Cavite, Muntinlupa, Laguna, and Manila.',
       'ogImage', '/og-image.png',
       'facebookUrl', '',
       'instagramUrl', '',
@@ -490,7 +489,7 @@ begin
       'hero', jsonb_build_object(
         'badge', 'WELLNESS • RELAXATION • REJUVENATION',
         'title', E'Restore Your Balance.\nRenew Your Body.\nReconnect With Yourself.',
-        'description', 'Experience personalized wellness and relaxation at Thai Taaras Wellness Spa in the cool and calming atmosphere of Baguio City.',
+        'description', 'Thai Taaras Wellness Spa brings authentic Thai massage and wellness care to six branches in Cavite, Muntinlupa, Laguna, and Manila.',
         'primaryButton', 'Book an Appointment',
         'secondaryButton', 'Explore Services',
         'imageUrl', '/hero-poster.jpg',
@@ -498,8 +497,8 @@ begin
       ),
       'welcome', jsonb_build_object(
         'heading', 'Welcome to Thai Taaras Wellness Spa',
-        'subheading', 'Your sanctuary in the City of Pines',
-        'body', 'Thai Taaras Wellness Spa is a relaxing wellness destination in Loakan Proper, Baguio City, offering treatments designed to help guests relax, recharge and restore balance. Step into a calm space where modern care meets thoughtful hospitality.',
+        'subheading', 'Experience the hands of skillful therapists',
+        'body', 'From Bacoor to Bay, Thai Taaras offers calm Thai wellness care across Cavite, Muntinlupa, Laguna, and Manila. Treatments help you relax, recharge, and restore balance.',
         'imageUrl', '/spa/spa-3.jpg',
         'ctaLabel', 'Discover Our Story',
         'ctaHref', '#about'
@@ -507,7 +506,7 @@ begin
       'about', jsonb_build_object(
         'eyebrow', 'About Thai Taaras',
         'title', 'A Calm Retreat for Body and Mind',
-        'description', 'Nestled in Loakan Proper, Thai Taaras Wellness Spa offers a quiet escape from the pace of everyday life. Our treatments are crafted to ease tension, restore energy, and leave you feeling centered.',
+        'description', 'Across Cavite, Muntinlupa, Laguna, and Manila, Thai Taaras offers a welcoming escape from everyday stress. Our treatments ease tension, restore energy, and leave you feeling centered.',
         'secondaryDescription', 'From therapeutic massage to restorative wellness rituals, every visit is guided by care, cleanliness, and a genuine commitment to your comfort.',
         'imageUrl', '/spa/spa-1.jpg',
         'stats', jsonb_build_array(
@@ -526,7 +525,7 @@ begin
           jsonb_build_object('id', 'why-3', 'title', 'Personalized Treatment', 'description', 'Sessions tailored to your needs, pressure preference, and goals.', 'icon', 'Sparkles'),
           jsonb_build_object('id', 'why-4', 'title', 'Experienced Staff', 'description', 'Trained wellness professionals who prioritize safety and care.', 'icon', 'Users'),
           jsonb_build_object('id', 'why-5', 'title', 'Clean & Comfortable Facilities', 'description', 'Well-kept treatment rooms with attention to hygiene and comfort.', 'icon', 'ShieldCheck'),
-          jsonb_build_object('id', 'why-6', 'title', 'Convenient Baguio Location', 'description', 'Easily reachable in Loakan Proper, with the cool mountain air as your backdrop.', 'icon', 'MapPin')
+          jsonb_build_object('id', 'why-6', 'title', 'Six Convenient Branches', 'description', 'Bacoor, Alabang, Los Baños, Masapang, Pagsanjan, and Bay — Cavite, Muntinlupa, Laguna, and Manila metro.', 'icon', 'MapPin')
         )
       ),
       'experience', jsonb_build_object(
@@ -542,7 +541,7 @@ begin
         'tertiaryButton', 'Message Us'
       ),
       'footer', jsonb_build_object(
-        'description', 'Thai Taaras Wellness Spa — a premium wellness destination in Loakan Proper, Baguio City for relaxation, restoration, and self-care.'
+        'description', 'Thai Taaras Wellness Spa — Thai massage and wellness across six branches in Cavite, Muntinlupa, Laguna, and Manila.'
       )
     )
   )
@@ -681,7 +680,7 @@ begin
       false, true, 17, 'View Details');
 
   insert into public.cms_gallery (site_id, image_url, caption, category, featured, aspect, is_active, sort_order) values
-    (v_site_id, '/spa/spa-1.jpg', 'Thai Taaras Wellness Spa storefront in Loakan Proper, Baguio City', 'Spa Interior', true, 'landscape', true, 1),
+    (v_site_id, '/spa/spa-1.jpg', 'Thai Taaras Wellness Spa — welcoming branch in Cavite', 'Spa Interior', true, 'landscape', true, 1),
     (v_site_id, '/spa/spa-7.jpg', 'Waiting lounge — Your Haven of Wellness', 'Spa Interior', true, 'portrait', true, 2),
     (v_site_id, '/spa/spa-3.jpg', 'Relaxation lounge with premium massage chairs', 'Spa Interior', true, 'square', true, 3),
     (v_site_id, '/spa/spa-5.jpg', 'Warm, inviting entrance with Thai Taaras branding', 'Spa Interior', true, 'portrait', true, 4),
@@ -692,7 +691,7 @@ begin
 
   insert into public.cms_testimonials (site_id, client_name, rating, message, featured, is_published, review_date) values
     (v_site_id, 'Jen R.', 5, 'Such a peaceful experience. The therapists were professional, the space was clean, and I left feeling completely renewed.', true, true, '2026-07-12'),
-    (v_site_id, 'Mark D.', 5, 'Perfect escape after a long week in Baguio. The Swedish massage was exactly what I needed. Highly recommend Thai Taaras.', true, true, '2026-06-28'),
+    (v_site_id, 'Mark D.', 5, 'Perfect escape after a long week in Laguna. The Swedish massage was exactly what I needed. Highly recommend Thai Taaras.', true, true, '2026-06-28'),
     (v_site_id, 'Patricia L.', 5, 'Warm welcome, attentive staff, and a calm atmosphere. Booking was easy and the service felt thoughtfully personalized.', true, true, '2026-08-03');
 
   insert into public.cms_faqs (site_id, question, answer, is_active, sort_order) values
@@ -705,7 +704,7 @@ begin
     (v_site_id, 'Can I request a specific therapist?',
       'Yes. Let us know when you book and we will do our best to accommodate your preferred therapist based on availability.', true, 4),
     (v_site_id, 'Where are you located?',
-      'We are located at 116 Purok Bubon, Loakan Proper, Baguio City, and also at 1947 J. Gabriel Street, Baclaran, Parañaque City. For Baguio call Globe 0915 123 2418 or Smart 0962 218 8796. For Parañaque call Smart/TNT 0910 489 3903.', true, 5),
+      'We have six branches in Cavite, Muntinlupa, Laguna, and Manila metro: Bacoor, Alabang, Los Baños, Masapang, Pagsanjan, and Bay. See the Locations section for maps. Call Globe 0977 335 2499 or Smart 0951 736 7018.', true, 5),
     (v_site_id, 'What should I bring?',
       'Just yourself. Wear comfortable clothing. We provide essentials for your treatment. Feel free to bring personal toiletries if preferred.', true, 6);
 

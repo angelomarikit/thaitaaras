@@ -22,6 +22,10 @@ export const DEFAULT_PHONE = PHONE_GLOBE
 export const DEFAULT_PHONE_TEL = `tel:${DEFAULT_PHONE}`
 
 export const DEFAULT_ADDRESS = 'Bacoor, Cavite'
+
+/** Marketing copy: provinces and metro areas Thai Taaras serves. */
+export const SERVICE_REGIONS =
+  'Cavite, Muntinlupa, Laguna, and Manila' as const
 export const DEFAULT_BUSINESS_NAME = 'Thai Taaras Wellness Spa'
 export const DEFAULT_LOGO_URL = '/thai-taaras-logo.png'
 export const SITE_EMAIL = 'thaitaaras@gmail.com'

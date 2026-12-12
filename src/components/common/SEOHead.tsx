@@ -35,8 +35,9 @@ export function SEOHead({ seo, settings }: SEOHeadProps) {
     image: ogImage,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: settings.address || '116 Purok Bubon, Loakan Proper',
-      addressLocality: 'Baguio City',
+      streetAddress: settings.address || 'Bacoor, Cavite',
+      addressLocality: 'Cavite',
+      addressRegion: 'Calabarzon and Metro Manila',
       addressCountry: 'PH',
     },
     geo: {

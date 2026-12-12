@@ -1,5 +1,7 @@
 -- =============================================================================
 -- Thai Taaras Wellness Spa — seed (multi-tenant by slug)
+-- Service areas: Cavite, Muntinlupa, Laguna, and Manila metro.
+-- JSON keys facebookUrlBaclaran / messengerUrlBaclaran are legacy names (optional Manila metro URLs).
 -- Run AFTER 001_thai_taaras_cms_schema.sql (shared cms_* schema)
 -- Idempotent: safe to re-run; only touches slug thai-taaras-wellness-spa
 -- =============================================================================
@@ -78,12 +80,13 @@ begin
     v_site_id,
     jsonb_build_object(
       'title', 'Thai Taaras Wellness Spa | Thai Massage & Wellness',
-      'metaDescription', 'Thai Taaras Wellness Spa — come in stressed, leave renewed. Six branches across Cavite, Laguna, and Muntinlupa.',
+      'metaDescription', 'Thai Taaras Wellness Spa — come in stressed, leave renewed. Six branches across Cavite, Muntinlupa, Laguna, and Manila.',
       'keywords', jsonb_build_array(
-        'Thai Taaras Wellness Spa', 'Thai massage Cavite', 'Thai massage Laguna', 'Spa Bacoor', 'Spa Alabang'
+        'Thai Taaras Wellness Spa', 'Thai massage Cavite', 'Thai massage Laguna', 'Thai massage Muntinlupa',
+        'Spa Manila', 'Spa Bacoor', 'Spa Alabang'
       ),
       'ogTitle', 'Thai Taaras Wellness Spa — Come In Stressed!',
-      'ogDescription', 'Experience the hands of skillful therapists at six Southern Luzon locations.',
+      'ogDescription', 'Experience the hands of skillful therapists at six locations across Cavite, Muntinlupa, Laguna, and Manila.',
       'ogImage', '/og-image.png',
       'facebookUrl', '',
       'instagramUrl', '',
@@ -144,7 +147,7 @@ begin
         'tertiaryButton', 'Message Us'
       ),
       'footer', jsonb_build_object(
-        'description', 'Thai Taaras Wellness Spa — Thai massage and wellness across six Southern Luzon branches.'
+        'description', 'Thai Taaras Wellness Spa — Thai massage and wellness across six branches in Cavite, Muntinlupa, Laguna, and Manila.'
       )
     )
   )

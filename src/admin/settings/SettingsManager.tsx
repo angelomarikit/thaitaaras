@@ -93,7 +93,7 @@ export function SettingsManager() {
               </span>
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Baguio Globe</span>
+              <span className="mb-1.5 block text-muted-light">Globe (Cavite, Muntinlupa, Laguna, Manila)</span>
               <input
                 className="field-input"
                 value={settings.phoneGlobe ?? settings.phone}
@@ -107,7 +107,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Baguio Smart</span>
+              <span className="mb-1.5 block text-muted-light">Smart (Cavite, Muntinlupa, Laguna, Manila)</span>
               <input
                 className="field-input"
                 value={settings.phoneSmart ?? ''}
@@ -115,7 +115,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Parañaque Smart / TNT</span>
+              <span className="mb-1.5 block text-muted-light">Optional extra phone (Manila metro)</span>
               <input
                 className="field-input"
                 value={settings.secondaryPhone ?? ''}
@@ -123,7 +123,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Parañaque Phone Label</span>
+              <span className="mb-1.5 block text-muted-light">Optional phone label</span>
               <input
                 className="field-input"
                 value={settings.secondaryPhoneLabel ?? ''}
@@ -133,7 +133,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Baguio Email</span>
+              <span className="mb-1.5 block text-muted-light">Primary email</span>
               <input
                 className="field-input"
                 type="email"
@@ -142,7 +142,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1.5 block text-muted-light">Baclaran Email</span>
+              <span className="mb-1.5 block text-muted-light">Optional second email (Manila metro)</span>
               <input
                 className="field-input"
                 type="email"
@@ -151,7 +151,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm sm:col-span-2">
-              <span className="mb-1.5 block text-muted-light">Primary Address (Baguio)</span>
+              <span className="mb-1.5 block text-muted-light">Primary address (Cavite)</span>
               <input
                 className="field-input"
                 value={settings.address}
@@ -177,7 +177,7 @@ export function SettingsManager() {
               />
             </label>
             <label className="text-sm sm:col-span-2">
-              <span className="mb-1.5 block text-muted-light">Branch Address (Parañaque)</span>
+              <span className="mb-1.5 block text-muted-light">Secondary address (Muntinlupa / Manila metro)</span>
               <input
                 className="field-input"
                 value={settings.secondaryAddress ?? ''}

@@ -74,7 +74,7 @@ async function uploadViaRest(path: string, blob: Blob, contentType: string): Pro
 }
 
 /**
- * Production path: File → Supabase Storage (kocoon-media) → permanent public URL.
+ * Production path: File → Supabase Storage (thai-taaras-media) → permanent public URL.
  */
 export async function uploadSiteImage(
   file: File,

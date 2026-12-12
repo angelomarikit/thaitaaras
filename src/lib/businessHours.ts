@@ -26,7 +26,7 @@ export function formatBusinessHoursLine(h: BusinessHour): string {
   return 'Open'
 }
 
-/** Legacy Kocoon / placeholder hours before Road Ways 24/7 update. */
+/** Legacy placeholder hours before Thai Taaras 24/7 update. */
 export function hoursUseLegacySchedule(hours: BusinessHour[]): boolean {
   return hours.some(
     (h) => h.open === '10:00 AM' && h.close === '10:00 PM' && !h.open24Hours,

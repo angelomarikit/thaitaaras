@@ -182,7 +182,7 @@ export function Contact({ settings, services }: ContactProps) {
         <SectionHeading
           eyebrow="Visit Us"
           title="Location & Contact"
-          subtitle="Six branches across Cavite, Laguna, and Muntinlupa — choose yours and message us on Facebook to book."
+          subtitle="Six branches across Cavite, Muntinlupa, Laguna, and Manila — choose yours and message us on Facebook to book."
         />
 
         <div className="grid gap-8 lg:grid-cols-2">

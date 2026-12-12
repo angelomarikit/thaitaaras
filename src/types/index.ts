@@ -17,7 +17,7 @@ export interface SiteSettings {
   siteId: string
   slug: string
   businessName: string
-  /** Primary click-to-call number (Baguio Globe by default). */
+  /** Primary click-to-call number (Globe — Cavite, Muntinlupa, Laguna, Manila). */
   phone: string
   phoneGlobe: string
   phoneSmart: string
@@ -26,17 +26,18 @@ export interface SiteSettings {
   email: string
   secondaryEmail: string
   address: string
-  /** Optional second branch address (e.g. Parañaque). */
+  /** Optional second site-wide address (e.g. Manila metro). */
   secondaryAddress: string
   secondaryAddressLabel: string
   addressLabel: string
   googleMapsUrl: string
   facebookUrl: string
+  /** Legacy JSON field name — optional Facebook for Manila metro / second line. */
   facebookUrlBaclaran: string
   instagramUrl: string
-  /** Messenger / m.me link for Baguio branch */
+  /** Primary Messenger / m.me link (Cavite, Muntinlupa, Laguna, Manila). */
   messengerUrl: string
-  /** Messenger / m.me link for Baclaran / Parañaque branch */
+  /** Legacy JSON field name — optional Messenger for Manila metro / second line. */
   messengerUrlBaclaran: string
   businessHours: BusinessHour[]
   logoUrl: string
@@ -44,7 +45,7 @@ export interface SiteSettings {
   primaryGold: string
   backgroundColor: string
   slugLocked: boolean
-  /** All branch locations (primary multi-branch model for Road Ways). */
+  /** All branch locations (Cavite, Muntinlupa, Laguna, Manila metro). */
   branches: BranchLocation[]
   updatedAt: string
 }

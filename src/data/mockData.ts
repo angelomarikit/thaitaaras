@@ -5,6 +5,7 @@ import {
   PHONE_GLOBE,
   PHONE_SMART,
   SITE_EMAIL,
+  SERVICE_REGIONS,
   SITE_SLUG,
 } from '@/lib/constants'
 import type {
@@ -40,9 +41,11 @@ export const mockSettings: SiteSettings = {
   secondaryAddressLabel: '',
   googleMapsUrl: 'https://maps.google.com/?q=Bacoor+Cavite',
   facebookUrl: '',
+  /** Legacy settings key — optional Facebook URL for Manila metro. */
   facebookUrlBaclaran: '',
   instagramUrl: '',
   messengerUrl: '',
+  /** Legacy settings key — optional Messenger URL for Manila metro. */
   messengerUrlBaclaran: '',
   branches: DEFAULT_BRANCHES,
   businessHours: OPEN_24_7_HOURS,
@@ -59,11 +62,13 @@ export const mockSEO: SEOSettings = {
   siteId: SITE_ID,
   title: 'Thai Taaras Body Massage Spa | Thai Massage & Wellness',
   metaDescription:
-    'Thai Taaras Body Massage Spa — come in stressed, leave renewed. Skillful therapists at six branches across Cavite, Laguna, and Muntinlupa.',
+    `Thai Taaras Body Massage Spa — come in stressed, leave renewed. Skillful therapists at six branches across ${SERVICE_REGIONS}.`,
   keywords: [
     'Thai Taaras Body Massage Spa',
     'Thai massage Cavite',
     'Thai massage Laguna',
+    'Thai massage Muntinlupa',
+    'Spa Manila',
     'Spa Bacoor',
     'Spa Alabang',
     'Wellness spa Los Baños',
@@ -71,7 +76,7 @@ export const mockSEO: SEOSettings = {
   ],
   ogTitle: 'Thai Taaras Body Massage Spa — Come In Stressed!',
   ogDescription:
-    'Experience the hands of skillful therapists. Six locations in Southern Luzon.',
+    `Experience the hands of skillful therapists. Six locations across ${SERVICE_REGIONS}.`,
   ogImage: '/og-image.png',
   facebookUrl: '',
   instagramUrl: '',
@@ -172,7 +177,7 @@ export const mockPageContent: PageContent = {
   },
   footer: {
     description:
-      'Thai Taaras Body Massage Spa — Thai massage and wellness across six Southern Luzon branches. Come in stressed; leave in good hands.',
+      `Thai Taaras Body Massage Spa — Thai massage and wellness across six branches in ${SERVICE_REGIONS}. Come in stressed; leave in good hands.`,
   },
   updatedAt: now,
 }

@@ -158,7 +158,7 @@ export function Branches({ settings }: BranchesProps) {
         <SectionHeading
           eyebrow="Our Branches"
           title="Visit Us in Person"
-          subtitle="Swipe or use the arrows to explore all six Thai Taaras branches — skillful massage and spa care across Southern Luzon, open 24/7."
+          subtitle="Swipe or use the arrows to explore all six Thai Taaras branches — skillful massage and spa care across Cavite, Muntinlupa, Laguna, and Manila, open 24/7."
         />
 
         <Reveal>

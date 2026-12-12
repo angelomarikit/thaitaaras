@@ -1,6 +1,6 @@
 # Thai Taaras Wellness Spa
 
-Thai wellness spa website + admin CMS for **Thai Taaras Wellness Spa** (six branches across Cavite, Laguna, and Muntinlupa).
+Thai wellness spa website + admin CMS for **Thai Taaras Wellness Spa** (six branches across Cavite, Muntinlupa, Laguna, and Manila).
 
 ## Stack
 
@@ -35,7 +35,7 @@ supabase/migrations/007_thai_taaras_media_bucket.sql   -- optional uploads bucke
 ```
 
 Also run `002` / `003` for storage + RLS, `004` for staff branch column, and `011` if admin login gets 403.  
-Staff `branch` values must match branch **names** in settings: Bacoor, Alabang, Los Baños, Masapang, Pagsanjan, Bay — not leftover labels from the old Kocoon template.
+Staff `branch` values must match branch **names** in settings: Bacoor, Alabang, Los Baños, Masapang, Pagsanjan, Bay (Cavite, Muntinlupa, Laguna, Manila metro).
 
 ## Environment
 
